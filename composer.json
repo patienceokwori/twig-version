@@ -1,0 +1,19 @@
+{
+    "name": "user/twig-version",
+    "description": "A simple ticket management app built with twig and PHP",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "User\\TwigVersion\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "patienceokwori",
+            "email": "shency49@gmail.com"
+        }
+    ],
+    "require": {
+        "twig/twig": "^3.21"
+    }
+}

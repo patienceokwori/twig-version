@@ -1,0 +1,22 @@
+{% extends "layout.twig" %}
+
+{% block content %}
+<h2 style="color:#274C77; margin-bottom:20px;">All Tickets</h2>
+
+<a href="/ticket_form.twig" class="btn-success">+ New Ticket</a>
+
+<div style="margin-top:30px;">
+  {% for ticket in tickets %}
+  <div class="card">
+    <h3 style="color:#274C77;">{{ ticket.title }}</h3>
+    <p>{{ ticket.description }}</p>
+    <div style="display:flex; justify-content:space-between; margin-top:10px;">
+      <span>Status: <strong>{{ ticket.status }}</strong></span>
+      <span>{{ ticket.created_at }}</span>
+    </div>
+  </div>
+  {% else %}
+  <div class="card" style="text-align:center;">No tickets found</div>
+  {% endfor %}
+</div>
+{% endblock %}

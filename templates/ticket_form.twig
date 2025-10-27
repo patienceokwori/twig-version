@@ -1,0 +1,10 @@
+{% extends "layout.twig" %}
+{% block content %}
+<h2 style="color:#274C77;">Create New Ticket</h2>
+
+<form method="POST" action="/submit_ticket.php" style="margin-top:20px;">
+  <input type="text" name="title" placeholder="Ticket Title" class="form-control" required>
+  <textarea name="description" placeholder="Describe your issue..." class="form-control" rows="4" required></textarea>
+  <button type="submit" class="btn-primary">Submit Ticket</button>
+</form>
+{% endblock %}
