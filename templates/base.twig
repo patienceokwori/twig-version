@@ -1,56 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ app_name|default('Ticket App') }}</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ app_name|default('Ticket App') }}</title>
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+  <!-- ✅ Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Optional: Custom CSS -->
-    <link rel="stylesheet" href="/css/style.css">
+  <!-- Optional: Your Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="bg-gray-50 font-sans min-h-screen flex flex-col">
 
-    <!-- Header / Navbar -->
-    <header class="bg-white shadow-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
-            <a href="?page=landing" class="text-2xl font-bold text-blue-600">{{ app_name|default('Ticket App') }}</a>
-            <nav class="space-x-4">
-                {% if not localStorage.getItem('ticketapp_session') %}
-                    <a href="?page=login" class="text-gray-700 hover:text-blue-600">Login</a>
-                    <a href="?page=signup" class="text-gray-700 hover:text-blue-600">Sign Up</a>
-                {% else %}
-                    <a href="?page=dashboard" class="text-gray-700 hover:text-blue-600">Dashboard</a>
-                    <button id="logoutBtn" class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600">Logout</button>
-                {% endif %}
-            </nav>
-        </div>
-    </header>
+  <!-- Navbar -->
+  <header class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+      <a href="?page=landing" class="text-2xl font-bold text-blue-600">{{ app_name|default('Ticket App') }}</a>
 
-    <!-- Main Content -->
-    <main class="flex-1">
-        {% block content %}{% endblock %}
-    </main>
+      <nav id="navbarLinks" class="space-x-4">
+        <!-- Links will be inserted dynamically via JavaScript -->
+      </nav>
+    </div>
+  </header>
 
-    <!-- Footer -->
-    <footer class="bg-white shadow-inner mt-8">
-        <div class="max-w-7xl mx-auto px-4 py-6 text-center text-gray-500 text-sm">
-            © 2025 Ticket App. All rights reserved.
-        </div>
-    </footer>
+  <!-- Page Content -->
+  <main class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
 
-    <!-- Logout Script -->
-    <script>
-    const logoutBtn = document.getElementById('logoutBtn');
-    if (logoutBtn) {
-        logoutBtn.addEventListener('click', () => {
-            localStorage.removeItem('ticketapp_session');
-            alert('Logged out successfully.');
-            window.location.href = '?page=landing';
-        });
+  <!-- Footer -->
+  <footer class="bg-white shadow-inner mt-8">
+    <div class="max-w-7xl mx-auto px-4 py-6 text-center text-gray-500 text-sm">
+      © 2025 Ticket App. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- ✅ Navbar Auth Logic -->
+  <script>
+    const navbar = document.getElementById('navbarLinks');
+    const isLoggedIn = localStorage.getItem('ticketapp_session');
+
+    if (isLoggedIn) {
+      navbar.innerHTML = `
+        <a href="?page=dashboard" class="text-gray-700 hover:text-blue-600">Dashboard</a>
+        <button id="logoutBtn" class="px-3 py-1 bg-red-500 text-white rounded hover:bg-red-600">Logout</button>
+      `;
+    } else {
+      navbar.innerHTML = `
+        <a href="?page=login" class="text-gray-700 hover:text-blue-600">Login</a>
+        <a href="?page=signup" class="text-gray-700 hover:text-blue-600">Sign Up</a>
+      `;
     }
-    </script>
+
+    // ✅ Logout functionality
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.id === 'logoutBtn') {
+        localStorage.removeItem('ticketapp_session');
+        alert('Logged out successfully.');
+        window.location.href = '?page=landing';
+      }
+    });
+  </script>
+
 </body>
 </html>
